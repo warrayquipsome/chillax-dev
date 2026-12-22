@@ -60,39 +60,31 @@
 .trailing_3zSH5d {
     margin-right: calc(max(var(--window-margin), 4px));
 }
-
 .leading_3zSH5d::before {
     margin-left: calc(max(var(--window-margin), 4px));
 }
-
 /* Make min/max/close connected */
 .winButtons_3zSH5d {
     gap: 0;
 }
-
 .winButton_3zSH5d:nth-child(1) {
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
 }
-
 .winButton_3zSH5d:nth-child(2) {
     border-radius: 0;
 }
-
 .winButton_3zSH5d:nth-child(3) {
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
 }
-
 /* Rotate on hover effect */
 .winButton_3zSH5d > svg {
     transition: 0.1s;
 }
-
 .winButton_3zSH5d:hover > svg {
     transform: rotate(45deg);
 }
-
 /* New ugly tab stuff */
 .tabBar_lg7KTV {
     background: transparent !important;
@@ -104,4 +96,174 @@
 
 .tab_ve0N80 {
     background: var(--window-colour) !important;
+}
+/*inbox + help: same look as min/max/close, shown only when the title bar is hovered*/
+.trailing_3zSH5d {
+    gap: 0;
+}
+
+.trailing_3zSH5d > *:not(.winButtons_3zSH5d) {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--space-32);
+    background: var(--window-colour);
+    backdrop-filter: blur(var(--window-blur));
+    border-radius: 0; /* middle pieces are square, like the max button */
+    /* hidden state: collapsed and invisible */
+    width: 0;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: width 0.25s ease, opacity 0.25s ease, background 0.2s;
+}
+/*visible state*/
+.bar_3zSH5d:hover .trailing_3zSH5d > *:not(.winButtons_3zSH5d),
+.trailing_3zSH5d:hover > *:not(.winButtons_3zSH5d) {
+    width: 35px;                      /* match the width of your min/max buttons */
+    opacity: 1;
+    pointer-events: auto;
+}
+/*whole-pixel widths so adjacent backgrounds don't leave a hairline seam*/
+.winButtons_3zSH5d {
+    width: 105px;
+}
+.winButton_3zSH5d {
+    width: 35px;
+    min-width: 35px;
+    flex: none;
+}
+/*make sure the left end of the window buttons is square while the others are showing*/
+.bar_3zSH5d:hover .winButton_3zSH5d:nth-child(1),
+.trailing_3zSH5d:hover .winButton_3zSH5d:nth-child(1) {
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+}
+/*the first one of the group gets the rounded left corners*/
+.trailing_3zSH5d > *:not(.winButtons_3zSH5d):first-child {
+    border-top-left-radius: var(--window-border-radius);
+    border-bottom-left-radius: var(--window-border-radius);
+}
+
+/*connect the group to the window buttons, min becomes square*/
+.bar_3zSH5d:hover .winButton_3zSH5d:nth-child(1),
+.trailing_3zSH5d:hover .winButton_3zSH5d:nth-child(1) {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+/*hover look, same as the window buttons*/
+.trailing_3zSH5d > *:not(.winButtons_3zSH5d):hover {
+    background: transparent;
+    backdrop-filter: none;
+}
+.trailing_3zSH5d {
+    gap: 0 !important;
+}
+.trailing_3zSH5d > * {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+.winButtons_3zSH5d {
+    margin: 0 !important;
+    gap: 0 !important;
+}
+/*icon color, white/black when the button is hovered*/
+.trailing_3zSH5d > *:not(.winButtons_3zSH5d),
+.trailing_3zSH5d > *:not(.winButtons_3zSH5d) * {
+    transition: color 0.2s ease, opacity 0.2s ease;
+}
+html.theme-dark .trailing_3zSH5d > *:not(.winButtons_3zSH5d):hover,
+html.theme-dark .trailing_3zSH5d > *:not(.winButtons_3zSH5d):hover * {
+    color: #fff !important;
+    opacity: 1 !important;
+}
+html.theme-light .trailing_3zSH5d > *:not(.winButtons_3zSH5d):hover,
+html.theme-light .trailing_3zSH5d > *:not(.winButtons_3zSH5d):hover * {
+    color: #000 !important;
+    opacity: 1 !important;
+}
+/*arrow button design*/
+.leading_3zSH5d > * {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    width: 35px;
+    min-width: 35px;
+    flex: none;
+    margin: 0 !important;
+    padding: 0;
+    background: var(--window-colour);
+    backdrop-filter: blur(var(--window-blur));
+    border-radius: 0;
+    transition: background 0.2s, color 0.2s;
+}
+/*hover look*/
+html.theme-dark .leading_3zSH5d > *:hover,
+html.theme-dark .leading_3zSH5d > *:hover * {
+    color: #fff !important;
+}
+
+html.theme-light .leading_3zSH5d > *:hover,
+html.theme-light .leading_3zSH5d > *:hover * {
+    color: #000 !important;
+}
+/*arrows size*/
+.leading_3zSH5d > * {
+    width: 44px !important;
+    min-width: 44px !important;
+}
+/*wordmark + arrows, one connected pill*/
+.leading_3zSH5d {
+    gap: 0 !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    flex: none !important;
+    overflow: visible !important;
+}
+/*wordmark, square off its right side so it joins the arrows*/
+.leading_3zSH5d::before {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+/*wrapper that holds both arrows*/
+[class*="backForwardButtons_"] {
+    display: flex;
+    align-items: stretch;
+    align-self: stretch;
+    width: auto !important;
+    min-width: 0 !important;
+    flex: none;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    background: none !important;
+    backdrop-filter: none !important;
+}
+/*each arrow, glass background, 44px wide*/
+[class*="backForwardButtons_"] > * {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    width: 44px;
+    min-width: 44px;
+    flex: none;
+    margin: 0 !important;
+    padding: 0;
+    background: var(--window-colour);
+    backdrop-filter: blur(var(--window-blur));
+    border-radius: 0;
+    transition: background 0.2s, color 0.2s;
+}
+/*last arrow rounded right corners*/
+[class*="backForwardButtons_"] > *:last-child {
+    border-top-right-radius: var(--window-border-radius);
+    border-bottom-right-radius: var(--window-border-radius);
 }
