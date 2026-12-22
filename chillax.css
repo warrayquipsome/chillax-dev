@@ -542,104 +542,22 @@ html.theme-light .elevationBorderHigh_LyjY5_ {
 }
 
 /*channel hover effect*/
-.mainContent-20q_Hp {
-    transition: all 0.3s;
-    position: relative;
+.wrapper_TNyK-N {
+  transform: scale(0.9);
 }
-
-.mainContent-20q_Hp {
-    transition: all 0.3s;
+.wrapper_TNyK-N {
+    transform-origin: center;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
-
-.mainContent-20q_Hp::before {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
-    opacity: 0;
-    transition: all 0.3s;
-    border-top-width: 1px;
-    border-bottom-width: 1px;
-    border-top-style: solid;
-    border-bottom-style: solid;
-    transform: scale(0.1, 1);
-}
-
-html.theme-dark .mainContent-20q_Hp::before {
-    border-top-color: rgba(255, 255, 255, 0.733);
-    border-bottom-color: rgba(255, 255, 255, 0.733);
-}
-
-html.theme-dark .mainContent-20q_Hp::before {
-    border-top-color: rgba(0, 0, 0, 0.733);
-    border-bottom-color: rgba(0, 0, 0, 0.733);
-}
-
-.mainContent-20q_Hp:hover {
-    letter-spacing: 1px;
-}
-
-.mainContent-20q_Hp:hover::before {
-    opacity: 1;
-    transform: scale(1, 1);
-}
-
-.mainContent-20q_Hp::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
-    transition: all 0.3s;
-    background-color: rgba(255, 255, 255, 0);
-}
-
-.mainContent-20q_Hp:hover::after {
-    opacity: 0;
-    transform: scale(0.1, 1);
-}
-
 .wrapper_TNyK-N:hover {
-    animation: wave-text 1s ease-in-out infinite;
+    transform: scale(1);
+    animation: wave-text 1.6s ease-in-out 5s infinite;
+    box-shadow: inset 0 0 0 1px var(--border-subtle);
 }
-
-.logo.is-animetion {
-    span:nth-of-type(1) {
-        animation-delay: 0s;
-    }
-
-    span:nth-of-type(2) {
-        animation-delay: 0.1s;
-    }
-
-    span:nth-of-type(3) {
-        animation-delay: 0.2s;
-    }
-
-    span:nth-of-type(4) {
-        animation-delay: 0.3s;
-    }
-
-    span:nth-of-type(5) {
-        animation-delay: 0.4s;
-    }
-}
-
 @keyframes wave-text {
-    00% {
-        transform: translateY(0em);
-    }
-    60% {
-        transform: translateY(-0.2em);
-    }
-    100% {
-        transform: translateY(0em);
-    }
+    0%   { transform: translateY(0) scale(1); }
+    50%  { transform: translateY(-0.08em) scale(1); }
+    100% { transform: translateY(0) scale(1); }
 }
 
 /*bd editor control colour*/
