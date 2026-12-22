@@ -2723,28 +2723,50 @@ html.theme-dark .topicsPillContainer_j9Vvzj {
     z-index: 5;
 }
 
-/* new unread */
+/*new unread*/
 div[class^=bar]:has(svg[class^=unreadIcon]) {
-  outline: dashed rgb(var(--accentcolor)) 1px;
+  padding: 7px 25px;
+  outline: solid rgb(var(--accentcolor)) 2px;
   box-shadow:
-    inset 0 0 6px rgba(var(--accentcolor), 0.3),
-    inset 0 0 14px rgba(var(--accentcolor), 0.15),
-    inset 0 0 28px rgba(var(--accentcolor), 0.075);
-  transition: box-shadow 0.3s ease;
+    inset 0 0 6px 0 rgba(var(--accentcolor), 0.3),
+    inset 0 0 14px 0 rgba(var(--accentcolor), 0.15),
+    inset 0 0 28px 0 rgba(var(--accentcolor), 0.075),
+    0 0 0 0 rgba(var(--accentcolor), 0);
+  transition: box-shadow 0.4s ease;
+}
+div[class^=bar]:has(svg[class^=unreadIcon]) [class*="barText_"] {
+  transition: transform 0.3s ease;
+  transform-origin: center;
+}
+div[class^=bar]:has(svg[class^=unreadIcon]):hover [class*="barText_"] {
+  transform: scale(1.1);
+}
+html.theme-dark div[class^=bar]:has(svg[class^=unreadIcon]) {
+  background-color: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(15px)!important;
+}
+html.theme-light div[class^=bar]:has(svg[class^=unreadIcon]) {
+  background-color: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(15px)!important;
 }
 div[class^=bar]:has(svg[class^=unreadIcon]):hover {
+  outline-style: dashed;
   box-shadow:
-    inset 0 0 6px rgba(var(--accentcolor), 0.7),
-    inset 0 0 18px rgba(var(--accentcolor), 0.5),
-    inset 0 0 38px rgba(var(--accentcolor), 0.3);
+    inset 0 0 4px 1px rgba(var(--accentcolor), 1),
+    inset 0 0 12px 2px rgba(var(--accentcolor), 0.5),
+    inset 0 0 26px 4px rgba(var(--accentcolor), 0),
+    0 0 14px 2px rgba(var(--accentcolor), 0.6);
 }
-.barText_t1P8Sn {
-  color: #fff!important;
+div[class^=bar]:has(svg[class^=unreadIcon]) svg[class^=unreadIcon] {
+  display: none;
 }
-div[class^=bar]:has(svg[class^=unreadIcon]) {
-  outline: dashed rgb(var(--accentcolor)) 2px; 
+html.theme-dark div[class^=bar]:has(svg[class^=unreadIcon]) [class*="barText_"] {
+  color: #fff !important;
 }
-
+html.theme-light div[class^=bar]:has(svg[class^=unreadIcon]) [class*="barText_"] {
+  color: #000 !important;
+}
+        
 /* End of Vencord summary plugin stuff */
 
 /* For dm side bar */
