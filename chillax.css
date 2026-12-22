@@ -74,8 +74,23 @@
 .chat_z_gUBg,
 .chatContent_z_gUBg,
 .container_ybUK7Z,
-.channelTextArea_z_gUBg {
+.channelTextArea_z_gUBg,
+.page_pog62O,
+.scroller_GNEh_C,
+.searchBar_u88IQl,
+.itemCard_-7KzVR,
+.bar_oJAkDB,
+.tooltipPremiumFooterSegment_8UhZYO {
     border-color: transparent !important;
+}
+/* remove the app frame lines at the source */
+html,
+[class*="theme-"] {
+    --app-frame-border: transparent !important;
+}
+/* remove the divider above the DM list */
+[aria-label="Direct Messages"] [class*="sectionDivider_"] {
+    background-color: transparent !important;
 }
 
 /*transparent scrollbar*/
