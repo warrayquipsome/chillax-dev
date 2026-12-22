@@ -890,9 +890,10 @@ html.theme-light {
 
 /*custom popout window*/
 .content_pog62O {
+    padding: 8px;
     margin: var(--window-margin);
-    /* Leave space for title bar's padding */
-    margin-top: 4px;
+    margin-top: 16px;
+    box-sizing: border-box;
     overflow: hidden;
     border-radius: var(--window-border-radius);
     background: var(--window-colour);
