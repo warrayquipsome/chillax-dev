@@ -356,8 +356,3 @@ html.theme-light .menu_M3qk4j {
     z-index: -1;
     border-radius: inherit;
 }
-
-/* Fix blur in nested floating menu */
-.subc1e9c47c23f12ca3-menu.menu_M3qk4j::before {
-    width: calc(100% - 16px);
-}
