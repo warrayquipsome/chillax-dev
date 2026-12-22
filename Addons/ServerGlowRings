@@ -1,0 +1,131 @@
+/*Hide white side pill*/
+div[class^="listItem_"] > div[class*="overlay_"][aria-hidden="true"] {
+  display: none !important;
+}
+/*Glowing ring*/
+.theme-dark div[class^="listItem_"] {
+  position: relative;
+  z-index: 0;
+  --ringrgb: 255, 255, 255;
+}
+.theme-light div[class^="listItem_"] {
+  position: relative;
+  z-index: 0;
+  --ringrgb: 0,0,0;
+}
+div[class^="listItem_"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid rgb(var(--ringrgb));
+  box-shadow:
+    inset 0 0 3px rgba(var(--ringrgb), 1),
+    inset 0 0 7px rgba(var(--ringrgb), 0.85),
+    inset 0 0 13px rgba(var(--ringrgb), 0.6),
+    0 0 6px 1px rgba(var(--ringrgb), 0.7); /* outer glow, kept within the 12px of room */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, border-radius 0.25s ease;
+}
+div[class^="listItem_"]:hover {
+  z-index: 100;
+}
+div[class^="listItem_"]:hover::after {
+  opacity: 1;
+  border-radius: 15px;
+  transition: opacity 0.25s ease 0s, border-radius 0.3s ease 0.05s;
+}
+/*Selected, accent ring*/
+div[class^="listItem_"]:has([aria-selected="true"]) {
+  --ringrgb: var(--accentcolor);
+  z-index: 50; /* below hover(100) so hover wins */
+}
+div[class^="listItem_"]:has([aria-selected="true"])::after {
+  opacity: 1;
+  border-radius: 15px;
+  transition: opacity 0.25s ease, border-radius 0.25s ease;
+}
+/*To let the glow extend 12px past the server list container*/
+nav[aria-label="Servers sidebar"] div[class*="stack_"]:not([class*="scroller_"]):not([class*="folderGuildsList_"]) {
+  overflow: clip !important;
+  overflow-clip-margin: 12px;
+}
+/*Main list gap*/
+nav[aria-label="Servers sidebar"] [class*="stack_"] {
+  gap: calc(var(--space-xs) + 4px) !important;
+}
+/*Folder server list(adds 4px gap just like main list)*/
+nav[aria-label="Servers sidebar"] [class*="folderGuildsList_"] {
+  overflow: visible !important;
+  height: auto !important; /* Discord sets 432px inline, too short once the gap grows */
+  gap: calc(var(--space-xs) + 4px) !important;
+  padding: 6px 0 2px !important;
+}
+/* Remove the spacer under the last server in an open folder */
+nav[aria-label="Servers sidebar"] [class*="folderEndWrapper_"] {
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+/*Prevents shadow being cut*/
+div[class^="listItem_"]:not(:has([data-list-item-id]))::after {
+  display: none !important;
+}
+nav[aria-label="Servers sidebar"] div[class*="scroller_"][class*="stack_"] {
+  scrollbar-gutter: auto !important;
+}
+nav[aria-label="Servers sidebar"] div[class*="scroller_"][class*="stack_"] {
+  direction: rtl !important;
+  scrollbar-width: auto !important;  /* needed, or the ::-webkit-scrollbar styles below get ignored */
+  scrollbar-gutter: auto !important;
+}
+nav[aria-label="Servers sidebar"] div[class*="scroller_"][class*="stack_"] > * {
+  direction: ltr;
+}
+nav[aria-label="Servers sidebar"] div[class*="scroller_"][class*="stack_"]::-webkit-scrollbar {
+  width: 4px;
+}
+nav[aria-label="Servers sidebar"] div[class*="scroller_"][class*="stack_"]::-webkit-scrollbar-track {
+  background: transparent;
+}
+nav[aria-label="Servers sidebar"] div[class*="scroller_"][class*="stack_"]::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+}
+nav[aria-label="Servers sidebar"] div[class*="stack_"] {
+  gap: calc(var(--space-xs) + 4px) !important;
+}
+/*Bigger home icon 44px (40px x 1.1) */
+div[class^="listItem_"]:has([data-list-item-id="guildsnav___home"]) div[class^="listItemWrapper_"] {
+  transform: scale(1.1);
+}
+/* Margin around Home so the bigger icon and ring don't crowd the neighbors */
+div[class^="listItem_"]:has([data-list-item-id="guildsnav___home"]) {
+  margin-top: 10px;
+}
+/* Ring grows 4px to match (52px = 44px icon + 4px each side) */
+div[class^="listItem_"]:has([data-list-item-id="guildsnav___home"])::after {
+  width: 52px;
+  height: 52px;
+}
+/* Balance the 4px scrollbar so the content is centered on the Home button */
+nav[aria-label="Servers sidebar"] div[class*="scroller_"][class*="stack_"] {
+  padding-left: 0 !important;
+  padding-right: 4px !important;
+}
+/* Items fill the content width, so icons, rings and the divider share one center line */
+nav[aria-label="Servers sidebar"] div[class*="scroller_"][class*="stack_"] div[class^="listItem_"]:not(:has([class*="folderButton_"])) {
+  width: 100% !important;
+  justify-content: center !important;
+}
+div[class^="listItem_"]:not(:has([data-list-item-id])) > * {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
