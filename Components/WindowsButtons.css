@@ -1,16 +1,16 @@
 /* Wordmark */
 .bar_3zSH5d {
-    padding: 2px 0 2px 0;
+    padding: 8px 0 8px 0;
 }
 
 .leading_3zSH5d::before {
-    content: "‏‏‎ c h i l l a x";
+    content: " c h i l l a x";
     font-size: 12px;
     font-weight: 900;
     font-family: "Poiret one" !important;
     background: var(--window-colour);
     backdrop-filter: blur(var(--window-blur));
-    border-radius: 5px;
+    border-radius: var(--window-border-radius);
     padding: 10px 11px 10px 7px;
     margin-left: var(--window-margin);
     pointer-events: all;
@@ -19,7 +19,7 @@
 }
 
 .leading_3zSH5d:hover::before {
-    content: "‏‏‎ c h i l l a x";
+    content: " c h i l l a x";
     letter-spacing: 2px;
 }
 
