@@ -25,18 +25,70 @@ div:not(:hover) > .members_86es0b > div {
 }
 
 .members_86es0b:hover {
-    border-radius: var(--memberlist-border-radius) 0 0 var(--memberlist-border-radius);
+    border-radius: 13px;
     /*margin-right: 15px;*/
     margin-bottom: 15px;
 }
 
-/*We could for instance let user control the color via a css var*/
-.theme-light .members_86es0b:hover {
-    background: linear-gradient(90deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 1) 30%, rgba(255, 255, 255, 0) 100%);
+/* Floating green glass panel (design taken from the channel sidebar).
+   It is drawn on the wrapper, which does not scroll, so it always covers the whole panel.
+   It is inset from the window edges so it floats. */
+.membersWrap_86es0b {
+    --glass-gap: 8px;      /* space between the panel and the window edge */
+    --glass-radius: 13px;  /* same radius on all four corners */
+    position: relative;
+    isolation: isolate;
 }
 
-.theme-dark .members_86es0b:hover {
-    background: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 0) 100%);
+.membersWrap_86es0b::before {
+    content: "";
+    position: absolute;
+    inset: var(--glass-gap) var(--glass-gap) var(--glass-gap) 0;
+    z-index: -1;
+    border-radius: var(--glass-radius);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    backdrop-filter: blur(var(--sw-frost, 14px)) saturate(114%);
+}
+
+.theme-dark .membersWrap_86es0b::before {
+    /* 135deg = light top-left to dark bottom-right. A dark base tinted with --accentcolor
+       (the fallback numbers are the old green, used only if --accentcolor is not set) */
+    background-image:
+        linear-gradient(
+            135deg,
+            rgba(var(--accentcolor, 62, 99, 79), 0.26) 0%,
+            rgba(var(--accentcolor, 62, 99, 79), 0.20) 25%,
+            rgba(var(--accentcolor, 62, 99, 79), 0.14) 56%,
+            rgba(var(--accentcolor, 62, 99, 79), 0.12) 100%
+        ),
+        linear-gradient(rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.92));
+    box-shadow: inset 0 0 0 1px rgba(var(--accentcolor, 62, 99, 79), 0.5);
+}
+
+.theme-light .membersWrap_86es0b::before {
+    background-image:
+        linear-gradient(
+            135deg,
+            rgba(var(--accentcolor, 62, 99, 79), 0.22) 0%,
+            rgba(var(--accentcolor, 62, 99, 79), 0.12) 55%,
+            rgba(var(--accentcolor, 62, 99, 79), 0.08) 100%
+        ),
+        linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9));
+    box-shadow: inset 0 0 0 1px rgba(var(--accentcolor, 62, 99, 79), 0.45);
+}
+
+.membersWrap_86es0b:hover::before {
+    opacity: 1;
+}
+
+/* Keep the members inside the panel: padding so rows don't touch the border,
+   and a rounded clip so rows disappear neatly under the corners while scrolling */
+.membersWrap_86es0b:hover .members_86es0b {
+    box-sizing: border-box;
+    padding: calc(var(--glass-gap) + 6px) calc(var(--glass-gap) + 6px) calc(var(--glass-gap) + 6px) 0;
+    clip-path: inset(var(--glass-gap) var(--glass-gap) var(--glass-gap) 0 round var(--glass-radius));
 }
 
 /* Make the list fill the window height */
