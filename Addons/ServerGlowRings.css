@@ -1,19 +1,19 @@
 /*Hide white side pill*/
-div[class^="listItem_"] > div[class*="overlay_"][aria-hidden="true"] {
+div[class^="listItem_"]:where(nav[aria-label="Servers sidebar"] *) > div[class*="overlay_"][aria-hidden="true"] {
   display: none !important;
 }
 /*Glowing ring*/
-.theme-dark div[class^="listItem_"] {
+.theme-dark div[class^="listItem_"]:where(nav[aria-label="Servers sidebar"] *) {
   position: relative;
   z-index: 0;
   --ringrgb: 255, 255, 255;
 }
-.theme-light div[class^="listItem_"] {
+.theme-light div[class^="listItem_"]:where(nav[aria-label="Servers sidebar"] *) {
   position: relative;
   z-index: 0;
   --ringrgb: 0,0,0;
 }
-div[class^="listItem_"]::after {
+div[class^="listItem_"]:where(nav[aria-label="Servers sidebar"] *)::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -33,20 +33,20 @@ div[class^="listItem_"]::after {
   pointer-events: none;
   transition: opacity 0.25s ease, border-radius 0.25s ease;
 }
-div[class^="listItem_"]:hover {
+div[class^="listItem_"]:where(nav[aria-label="Servers sidebar"] *):hover {
   z-index: 100;
 }
-div[class^="listItem_"]:hover::after {
+div[class^="listItem_"]:where(nav[aria-label="Servers sidebar"] *):hover::after {
   opacity: 1;
   border-radius: 15px;
   transition: opacity 0.25s ease 0s, border-radius 0.3s ease 0.05s;
 }
 /*Selected, accent ring*/
-div[class^="listItem_"]:has([aria-selected="true"]) {
+div[class^="listItem_"]:where(nav[aria-label="Servers sidebar"] *):has([aria-selected="true"]) {
   --ringrgb: var(--accentcolor);
   z-index: 50; /* below hover(100) so hover wins */
 }
-div[class^="listItem_"]:has([aria-selected="true"])::after {
+div[class^="listItem_"]:where(nav[aria-label="Servers sidebar"] *):has([aria-selected="true"])::after {
   opacity: 1;
   border-radius: 15px;
   transition: opacity 0.25s ease, border-radius 0.25s ease;
@@ -75,7 +75,7 @@ nav[aria-label="Servers sidebar"] [class*="folderEndWrapper_"] {
   padding: 0 !important;
 }
 /*Prevents shadow being cut*/
-div[class^="listItem_"]:not(:has([data-list-item-id]))::after {
+div[class^="listItem_"]:where(nav[aria-label="Servers sidebar"] *):not(:has([data-list-item-id]))::after {
   display: none !important;
 }
 nav[aria-label="Servers sidebar"] div[class*="scroller_"][class*="stack_"] {
@@ -103,15 +103,15 @@ nav[aria-label="Servers sidebar"] div[class*="stack_"] {
   gap: calc(var(--space-xs) + 4px) !important;
 }
 /*Bigger home icon 44px (40px x 1.1) */
-div[class^="listItem_"]:has([data-list-item-id="guildsnav___home"]) div[class^="listItemWrapper_"] {
+div[class^="listItem_"]:where(nav[aria-label="Servers sidebar"] *):has([data-list-item-id="guildsnav___home"]) div[class^="listItemWrapper_"] {
   transform: scale(1.1);
 }
 /* Margin around Home so the bigger icon and ring don't crowd the neighbors */
-div[class^="listItem_"]:has([data-list-item-id="guildsnav___home"]) {
+div[class^="listItem_"]:where(nav[aria-label="Servers sidebar"] *):has([data-list-item-id="guildsnav___home"]) {
   margin-top: 10px;
 }
 /* Ring grows 4px to match (52px = 44px icon + 4px each side) */
-div[class^="listItem_"]:has([data-list-item-id="guildsnav___home"])::after {
+div[class^="listItem_"]:where(nav[aria-label="Servers sidebar"] *):has([data-list-item-id="guildsnav___home"])::after {
   width: 52px;
   height: 52px;
 }
@@ -121,11 +121,11 @@ nav[aria-label="Servers sidebar"] div[class*="scroller_"][class*="stack_"] {
   padding-right: 4px !important;
 }
 /* Items fill the content width, so icons, rings and the divider share one center line */
-nav[aria-label="Servers sidebar"] div[class*="scroller_"][class*="stack_"] div[class^="listItem_"]:not(:has([class*="folderButton_"])) {
+nav[aria-label="Servers sidebar"] div[class*="scroller_"][class*="stack_"] div[class^="listItem_"]:where(nav[aria-label="Servers sidebar"] *):not(:has([class*="folderButton_"])) {
   width: 100% !important;
   justify-content: center !important;
 }
-div[class^="listItem_"]:not(:has([data-list-item-id])) > * {
+div[class^="listItem_"]:where(nav[aria-label="Servers sidebar"] *):not(:has([data-list-item-id])) > * {
   margin-left: auto !important;
   margin-right: auto !important;
 }
