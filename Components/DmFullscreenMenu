@@ -1,0 +1,183 @@
+/* ===== Box look: Shop, Quests, Nitro ===== */
+:is([class*="shop_"] > [class*="scrollerBase_"], .shop_XBXDcd,
+    .page_pog62O .container_ZTJWQo > [class*="scrollerBase_"],
+    .homeWrapper_8iSxT3 > [class*="scrollerBase_"]) {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--window-border-radius);
+  background: var(--background-base-lower) !important;
+  scrollbar-width: none;
+}
+.shopContainer_XBXDcd { background: transparent !important; }
+.container_b0Gizz { box-sizing: border-box; padding: 30px 10px 48px; }
+
+/* ===== Layout: Shop, Quests and Nitro pages ===== */
+.content_pog62O:has(> .page_pog62O > :is(.shop_Mqg79R, .container_ZTJWQo, .applicationStore_6U3jXZ)) {
+  .page_pog62O { grid-column: 1 / -1 !important; position: relative; }
+
+  /* Shop */
+  .shop_Mqg79R > :first-child { margin: 0 21px 0 14px; }
+  :is([class*="shop_"] > [class*="scrollerBase_"], .shop_XBXDcd) { margin: 0 16px 66px; }
+
+  /* Quests */
+  .container_ZTJWQo {
+    display: flex; flex-direction: column; flex: 1 1 0; height: 100%; min-height: 0;
+    > :first-child { width: auto; margin: 0 21px 0 14px; }
+    > [class*="scrollerBase_"] { flex: 1 1 0; min-height: 0; height: auto; width: auto; margin: 0 16px 66px; }
+  }
+
+  /* Nitro: its tab bar sits inside the scroller, so pin it above the box */
+  .applicationStore_6U3jXZ { display: flex; flex-direction: column; flex: 1 1 0; height: 100%; min-height: 0; }
+  .homeWrapper_8iSxT3 {
+    display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; height: auto;
+    margin-bottom: 66px;
+    contain: layout; /* the pinned bar is placed against this */
+
+    > [class*="scrollerBase_"] {
+      flex: 1 1 0; min-height: 0; height: auto; width: auto;
+      margin: var(--custom-channel-header-height, 49px) 16px 0;
+    }
+    /* any of these on the bar's parents would trap it inside the box */
+    > [class*="scrollerBase_"], .container_0fgkqL {
+      animation: none !important; transform: none !important; translate: none !important;
+      scale: none !important; rotate: none !important; perspective: none !important;
+      filter: none !important; backdrop-filter: none !important;
+      contain: none !important; will-change: auto !important;
+    }
+    .container_0fgkqL { position: relative; opacity: 1 !important; }
+
+    [class*="navBar_"] {
+      position: fixed !important; inset: 0 16px auto 15px !important; z-index: 5;
+      box-sizing: border-box; width: auto !important; margin: 0 !important;
+      height: var(--custom-channel-header-height, 49px) !important;
+      background: transparent !important; border: none !important; box-shadow: none !important;
+
+      > [class*="upperContainer_"] { height: 100%; }
+      /* Discord draws a dark layer behind the tabs: clear it from the bar and everything in it,
+         except buttons, tabs and the selected-tab line */
+      backdrop-filter: none !important; filter: none !important;
+      &::before, &::after { display: none !important; }
+      *:not(button, button *, [role="button"], [role="button"] *, [role="tab"], [role="tab"] *, [class*="item_"], [class*="ndicator"]) {
+        &, &::before, &::after {
+          background-color: transparent !important; background-image: none !important;
+          backdrop-filter: none !important; box-shadow: none !important;
+        }
+      }
+    }
+  }
+
+  /* hide left side */
+  .sidebar_pog62O {
+    visibility: hidden; pointer-events: none; z-index: 10;
+
+    /* theme's hover scale on these wrappers would throw the fixed buttons off position */
+    [class*="interactive_"] { transform: none !important; }
+
+    /* 6 icon buttons, label slides out on hover (sidebar only, not links inside pages) */
+    [class*="searchBar_"] { transform: none !important; filter: none !important; backdrop-filter: none !important; }
+    :is(a:is([href="/channels/@me"], [href="/message-requests"], [href="/store"], [href="/shop"], [href="/quest-home"]):not([data-list-item-id^="guildsnav"]),
+        [class*="searchBar_"] button) {
+      visibility: visible; pointer-events: auto;
+      position: fixed; bottom: 15px; z-index: 11;
+      box-sizing: border-box; width: 44px !important; height: 44px !important; min-width: 0 !important; min-height: 0 !important;
+      display: flex; align-items: center; gap: 10px;
+      margin: 0 !important; padding: 0 9px !important;
+      overflow: hidden; white-space: nowrap; font-size: 0;
+      border: 1px solid transparent; border-radius: 8px; transform: scale(0.9);
+      transition: width .25s, transform .25s, background-color .25s, border-color .25s;
+      color: rgba(255, 255, 255, 0.8) !important; /* 80% white, 100% on hover */
+
+      > * { flex: 0 0 24px !important; width: 24px; justify-content: center; }
+      * { margin: 0 !important; padding: 0 !important; }
+      /* Discord colours the icon itself, so make it follow the button */
+      svg { color: inherit !important; }
+      [class*="content_"], [class*="adge"] { display: none !important; }
+      &::before, &::after { font-size: 14px; font-weight: 500; opacity: 0; transition: opacity .25s; }
+
+      &:hover {
+        /* same for all six; shrinks so it doesn't cover the next button */
+        width: min(200px, calc((50% - 347px) / 3 + 38px)) !important;
+        transform: none;
+        color: #fff !important;
+        background: var(--background-mod-subtle) !important;
+        border-color: var(--border-subtle);
+      }
+      &:hover::before, &:hover::after { opacity: 1; }
+    }
+
+    /* find or start a conversation */
+    [class*="searchBar_"] button {
+      /* undo Discord's own button shape so it matches the link buttons exactly */
+      position: fixed !important; top: auto !important; bottom: 15px !important; translate: none !important;
+      height: 44px !important; min-height: 44px !important; max-height: 44px !important; max-width: none !important;
+      margin: 0 !important; padding: 0 9px !important; align-items: center !important; justify-content: flex-start !important;
+      border: 1px solid transparent !important; border-radius: 8px !important;
+      background: transparent !important; box-shadow: none !important; transform: scale(0.9) !important;
+      &:hover { transform: none !important; background: var(--background-mod-subtle) !important; border-color: var(--border-subtle) !important; }
+
+      > * { display: none !important; }
+      &::before {
+        content: ""; flex: none; width: 20px; height: 20px; margin: 0 2px; opacity: 1 !important;
+        background: currentColor;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' stroke='black' stroke-width='1.2' stroke-linejoin='round' d='M15.62 17.03a9 9 0 1 1 1.41-1.41l4.68 4.67a1 1 0 0 1-1.42 1.42l-4.67-4.68ZM17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' stroke='black' stroke-width='1.2' stroke-linejoin='round' d='M15.62 17.03a9 9 0 1 1 1.41-1.41l4.68 4.67a1 1 0 0 1-1.42 1.42l-4.67-4.68ZM17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+      }
+      &::after { content: "Find or Start"; margin: 0 8px 0 auto; }
+    }
+
+    /* nothing but the icon inside (removes the purple badge sliver) */
+    a:is([href="/store"], [href="/shop"], [href="/quest-home"]) > :not(:first-child):not(img),
+    a:is([href="/store"], [href="/shop"], [href="/quest-home"]) > * > :not(:first-child) { display: none !important; }
+
+    /* Quest promo gradient: a sibling of the link, so move it under the pill */
+    li[class*="withQuestHomeHeroContent"] [class*="tabHoverGradient"] {
+      visibility: visible; pointer-events: none; display: block;
+      position: fixed; inset: auto 40px 15px auto; z-index: 10;
+      width: 44px; height: 44px; border-radius: 8px; overflow: hidden;
+      transition: width .25s;
+    }
+    li[class*="withQuestHomeHeroContent"] [class*="interactive_"]:hover [class*="tabHoverGradient"] { width: min(200px, calc((50% - 347px) / 3 + 38px)); opacity: 1; }
+    li[class*="withQuestHomeHeroContent"] a[href="/quest-home"]:hover { background: transparent !important; }
+
+    /* Quest art: fills the pill on hover */
+    a[href="/quest-home"] > img[class*="questHomeHeroBackgroundImage"] {
+      position: absolute !important; inset: 0 !important; z-index: -1;
+      width: 100% !important; height: 100% !important; object-fit: cover;
+      opacity: 0; transition: opacity .25s; pointer-events: none;
+    }
+    a[href="/quest-home"]:hover > img[class*="questHomeHeroBackgroundImage"] { opacity: 1; }
+
+    /* equal gaps: outer buttons stay put, (50% - 347px) / 3 between the rest and the panel */
+    /* left: icon then label */
+    a[href="/channels/@me"]:not([data-list-item-id^="guildsnav"]) { left: 40px; &::after { content: "Friends"; margin: 0 8px 0 auto; } }
+    a[href="/message-requests"] { left: calc(84px + (50% - 347px) / 3); &::after { content: "Message Requests"; margin: 0 8px 0 auto; } }
+    [class*="searchBar_"] button { left: calc(128px + (50% - 347px) * 2 / 3); }
+    /* right: label then icon, grows leftwards */
+    a[href="/store"] { right: calc(128px + (50% - 347px) * 2 / 3); justify-content: flex-end; &::before { content: "Nitro"; margin: 0 auto 0 8px; } }
+    a[href="/shop"] { right: calc(84px + (50% - 347px) / 3); justify-content: flex-end; &::before { content: "Shop"; margin: 0 auto 0 8px; } }
+    a[href="/quest-home"] { right: 40px; justify-content: flex-end; &::before { content: "Quests"; margin: 0 auto 0 8px; } }
+  }
+
+  /* user panel: bottom middle, without Spotify */
+  section[class*="panels_"] {
+    visibility: visible; pointer-events: auto;
+    position: fixed !important; bottom: 9px !important; left: calc(50% - 175px) !important;
+    width: 350px !important; max-width: none !important;
+
+    > :not(:last-child) { display: none !important; }
+    /* hovering the name pushes the buttons right: cut each one off as it leaves the box */
+    overflow: hidden !important;
+    [class*="nameplate"], [class*="nameplate"] * {
+      opacity: 1 !important;
+      -webkit-mask-image: none !important; mask-image: none !important;
+    }
+  }
+}
+
+/* Quest ad card: above the Quests pill (it lives outside the app layout) */
+body:has(:is(.shop_Mqg79R, .container_ZTJWQo, .applicationStore_6U3jXZ)) [class*="layer_"]:not(:has(.content_pog62O)):has([class*="richTooltipContent"]) {
+  position: fixed !important;
+  inset: auto 60px 86px auto !important;
+  transform: none !important;
+
+  [class*="Pointer"] { display: none !important; }
+}
