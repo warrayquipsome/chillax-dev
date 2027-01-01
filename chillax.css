@@ -288,15 +288,16 @@ span[class="inner-26JK4f"] > * {
 }
 
 /* member list and friend DMs hover effect */
-.clickable_J1Adu_:hover,
-.interactive_bf202d:hover {
-    transform: scale(1.1);
-    transition: all 0.2s;
-}
-
 .clickable_J1Adu_,
 .interactive_bf202d {
+    transform: scale(0.9);
     transition: all 0.3s;
+}
+
+.clickable_J1Adu_:hover,
+.interactive_bf202d:hover {
+    transform: scale(1);
+    transition: all 0.2s;
 }
 
 /*recolor search*/
