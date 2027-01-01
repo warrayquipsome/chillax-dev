@@ -1,0 +1,63 @@
+/* user settings sidebar */
+.item_xyJHva {
+    position: relative;
+    overflow: visible !important;
+    border: 1px solid transparent !important;
+    transform: scale(0.9);
+    transition: transform 0.2s;
+}
+
+.item_xyJHva:hover {
+    transform: scale(1);
+}
+
+div.item_8qMUr2 {
+  transform: scale(0.95);
+  transition: transform 0.1s;
+}
+div.item_8qMUr2:hover {
+  transform: scale(1);
+}
+.thumb_8qMUr2 {
+    transition: scale 0.2s, transform 0.2s;
+}
+.subnav_8qMUr2:has(div.item_8qMUr2.active_8qMUr2:hover) .thumb_8qMUr2 {
+    scale: 1.5 1.025;
+    background: rgba(var(--accentcolor), 0.9);
+}
+
+div.item_xyJHva.active_xyJHva {
+    border: 2px solid transparent !important;
+    border-radius: var(--window-border-radius) !important;
+    background:
+        linear-gradient(90deg, rgba(var(--accentcolor), 0.55), rgba(var(--accentcolor), 0.15) 45%, transparent 75%) padding-box,
+        linear-gradient(#161616, #161616) padding-box,
+        linear-gradient(90deg, rgb(var(--accentcolor)), rgba(var(--accentcolor), 0.4) 55%, rgba(255, 255, 255, 0.3)) border-box !important;
+    box-shadow:
+        inset 8px 0 16px rgba(var(--accentcolor), 0.45),
+        -3px 0 14px rgba(var(--accentcolor), 0.4) !important;
+    transition: transform 0.2s;
+}
+div.item_xyJHva.active_xyJHva:hover {
+    transform: scale(1.025);
+    border: 2px solid transparent !important;
+}
+.item_xyJHva.active_xyJHva::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: 25%;
+    width: 4px;
+    height: 50%;
+    border-radius: 4px;
+    background: rgb(var(--accentcolor));
+    box-shadow: 0 0 10px rgb(var(--accentcolor));
+    pointer-events: none;
+}
+.thumb_8qMUr2 {
+  width: 2px;
+    height: 50%;
+    border-radius: 4px;
+    background: rgba(var(--accentcolor), 0.8);
+    box-shadow: 0 0 10px rgb(var(--accentcolor));
+}
