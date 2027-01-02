@@ -1,0 +1,185 @@
+/* ==== unread channel dot ==== */
+#channels [class*="unread_"] {
+    width: 4px !important;
+    height: 4px !important;
+    left: -4px !important;
+    top: calc(50% - 4px) !important;
+    margin: 0 !important;
+    transform: none !important;
+    border-radius: 50% !important;
+    background: color-mix(in srgb, rgb(var(--accentcolor)) 75%, #fff) !important;
+    box-shadow:
+        0 0 3px rgb(var(--accentcolor)),
+        0 0 7px 2px rgba(var(--accentcolor), 0.75);
+}
+
+/*==== 'NEW' unread text ====*/
+.channelInfo_Wx6SnQ .newPostCount_NegOwU {
+    color: color-mix(in srgb, rgb(var(--accentcolor)) 75%, #fff) !important;
+    text-shadow:
+        0 0 3px rgb(var(--accentcolor)),
+        0 0 7px rgba(var(--accentcolor), 0.75);
+}
+
+/* ==== boost goal ==== */
+[class*="contentContainer_BFMMcK"] {
+    position: relative;
+    height: 88px !important;
+    background: #000 !important;
+    border: 0 !important;
+    border-radius: 32px !important;
+}
+
+/* track and fill */
+[class*="progressContainer_BFMMcK"],
+[class*="progress_BFMMcK"] {
+    position: absolute !important;
+    inset: auto auto 20px 20px !important;
+    height: 14px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+}
+
+[class*="progressContainer_BFMMcK"] {
+    right: 24px !important;
+    left: 24px !important;
+    background: #2e1f40 !important;
+    box-shadow: none !important;
+}
+
+[class*="progress_BFMMcK"] {
+    min-width: 30px;
+    max-width: calc(100% - 40px);
+    background:
+        radial-gradient(ellipse 65% 120% at 88% 10%, #9a4ff7 0%, #b56cfa 40%, transparent 100%),
+        radial-gradient(ellipse 50% 90% at 12% 15%, #fbe6ff, transparent 100%),
+        #df9dff !important;
+    box-shadow: inset 0 0 3px #f8e8ff, 0 0 14px rgba(190, 120, 255, 0.65) !important;
+}
+[class*="progress_BFMMcK"] {
+    transform-origin: left center;
+    transition: scale 0.2s, box-shadow 0.2s;
+}
+
+[class*="contentContainer_BFMMcK"]:hover [class*="progress_BFMMcK"] {
+    scale: 1 1.1;
+    box-shadow: inset 0 0 3px #f8e8ff, 0 0 20px rgba(190, 120, 255, 0.85) !important;
+}
+/* text */
+[class*="textContainer_BFMMcK"] {
+    position: absolute !important;
+    inset: 34px 19px auto !important;
+    display: flex !important;
+    flex-direction: column-reverse;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    gap: 4px;
+    height: auto !important;
+    padding: 0 !important;
+}
+
+[class*="textContentContainer_BFMMcK"] {
+    display: flex;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+[class*="boostCountText_BFMMcK"] {
+    color: #c5b0de !important;
+    font-family: "Poppins", sans-serif !important;
+    font-size: 8px !important;
+    font-weight: 500 !important;
+    line-height: 0px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.1px !important;
+}
+
+[class*="caret_BFMMcK"] {
+    display: none !important;
+}
+
+/* title */
+[class*="text_BFMMcK"]:not([class*="boostCountText"]) {
+    font-size: 0 !important;
+    line-height: 0 !important;
+}
+
+[class*="text_BFMMcK"]:not([class*="boostCountText"])::after {
+    content: "BOOST GOAL";
+    color: #fbf5fe;
+    font-family: "Poppins", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    z-index: 999;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+}
+
+[class*="textContainer_BFMMcK"] {
+    inset: 27px 20px auto !important;
+    gap: 0px;
+}
+
+[class*="text_BFMMcK"]:not([class*="boostCountText"])::after {
+    line-height: 20px;
+}
+/* 85% size */
+[class*="contentContainer_BFMMcK"] {
+    zoom: 0.75;
+}
+
+/* hover reveals boost count */
+[class*="textContainer_BFMMcK"] {
+    transition: top 0.2s;
+}
+
+[class*="textContainer_BFMMcK"] > :last-child {
+    height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: height 0.2s, opacity 0.2s;
+}
+
+[class*="boostCountText_BFMMcK"] {
+    line-height: 12px !important;
+}
+
+[class*="contentContainer_BFMMcK"]:hover [class*="textContainer_BFMMcK"] {
+    top: 16px !important;
+}
+
+[class*="contentContainer_BFMMcK"]:hover [class*="textContainer_BFMMcK"] > :last-child {
+    height: 11px;
+    opacity: 1;
+}
+/* hover the count: swap sizes with the title */
+[class*="textContainer_BFMMcK"] > :last-child:hover [class*="boostCountText_BFMMcK"] {
+    color: #fbf5fe !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 20px !important;
+    letter-spacing: 0 !important;
+}
+
+[class*="contentContainer_BFMMcK"] [class*="textContainer_BFMMcK"] > :last-child:hover {
+    height: 20px;
+}
+
+[class*="textContainer_BFMMcK"]:has(> :last-child:hover) > :first-child [class*="text_BFMMcK"]::after {
+    color: #c5b0de;
+    font-size: 8px;
+    font-weight: 500;
+    line-height: 12px;
+    letter-spacing: 1.1px;
+}
+
+[class*="boostCountText_BFMMcK"],
+[class*="text_BFMMcK"]::after {
+    transition: font-size 0.2s, line-height 0.2s, color 0.2s, letter-spacing 0.2s;
+}
+[class*="boostCountText_BFMMcK"],
+[class*="text_BFMMcK"]::after,
+[class*="textContainer_BFMMcK"] > :last-child {
+    transition: all 0.35s ease !important;
+}
