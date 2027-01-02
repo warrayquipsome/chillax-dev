@@ -1,3 +1,57 @@
+/* ==== settings window redesign ==== */
+[class*="modal__F9ieB"]:has([data-list-item-id^="settings-sidebar"]) {
+    position: relative;
+    overflow: hidden;
+    border: 0 !important;
+        border-radius: var(--window-border-radius) !important;
+    background:
+        radial-gradient(ellipse 60% 35% at 40% 0, rgba(255, 255, 255, 0.07), transparent),
+        linear-gradient(var(--window-colour), var(--window-colour)) !important;
+    backdrop-filter: blur(calc(var(--window-blur) + 20px));
+    box-shadow: 0 24px 60px rgba(255, 255, 255, 0.149) !important;
+}
+/* settings size: change these two */
+[class*="modal__F9ieB"]:has([data-list-item-id^="settings-sidebar"]) {
+    height: 88.5vh !important;
+    min-height: 0 !important;
+    /* width: 1200px !important; max-width: 95vw !important; */
+}
+[class*="modal__F9ieB"]:has([data-list-item-id^="settings-sidebar"]) :is([class*="modalContent__"], [class*="modalContentInner__"], [class*="container_NdjzJd"]) {
+    height: 100% !important;
+    min-height: 0 !important;
+}
+/* clear the solid layers, sidebar included */
+[class*="modal__F9ieB"]:has([data-list-item-id^="settings-sidebar"]) :is([class*="modalContentInner__"], [class*="container_NdjzJd"], [class*="sidebar_cR4ic2"], [class*="content_3Rvb29"], [class*="contentHeader_3Rvb29"]) {
+    background: transparent !important;
+}
+
+/* gradient border */
+[class*="modal__F9ieB"]:has([data-list-item-id^="settings-sidebar"])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.07) 30%, rgba(255, 255, 255, 0.07) 70%, rgba(255, 255, 255, 0.12));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    pointer-events: none;
+    z-index: 999;
+}
+/* blur behind settings, on its own layer */
+[role="dialog"]:has([data-list-item-id^="settings-sidebar"])::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    backdrop-filter: blur(5px);
+    pointer-events: none;
+}
+/* window buttons sit above the dialog, so blur them directly */
+body:has([data-list-item-id^="settings-sidebar"]) [class*="winButton"] {
+    filter: blur(3px);
+}
+
 /* user settings sidebar */
 .item_xyJHva {
     position: relative;
